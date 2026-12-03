@@ -1,0 +1,31 @@
+﻿@model StudentApp.Models.Student
+
+<h2>Студентті өзгерту</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ProfileImagePath" />
+
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" />
+    </div>
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" />
+    </div>
+    <div>
+        <label asp-for="Specialty"></label>
+        <input asp-for="Specialty" />
+    </div>
+
+    <div>
+        <label>Аватар</label>
+        <input type="file" name="avatar" accept="image/jpeg,image/png" />
+    </div>
+
+    <button type="submit">Сақтау</button>
+    <a asp-action="Index">Болдырмау</a>
+</form>

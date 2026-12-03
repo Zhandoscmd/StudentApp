@@ -1,0 +1,65 @@
+﻿@model IEnumerable<StudentApp.Models.Student>
+@{
+    ViewData["Title"] = "Студенттер";
+    int currentPage = ViewBag.PageNumber;
+    int totalPages = ViewBag.TotalPages;
+}
+
+<h2>Студенттер тізімі</h2>
+
+<form method="get" class="mb-3">
+    <input type="text" name="searchString" value="@ViewBag.SearchString"
+           placeholder="Аты, тегі немесе мамандығы" />
+    <button type="submit">Іздеу</button>
+</form>
+
+@if (!Model.Any())
+{
+    <p>Ештеңе табылмады.</p>
+}
+else
+{
+    <table class="table">
+        <tr>
+            <th>Сурет</th>
+            <th>Аты</th>
+            <th>Тегі</th>
+            <th>Мамандығы</th>
+            <th></th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ProfileImagePath))
+                    {
+                        <img src="@item.ProfileImagePath" width="60" />
+                    }
+                    else
+                    {
+                        <span>Сурет жоқ</span>
+                    }
+                </td>
+                <td>@item.FirstName</td>
+                <td>@item.LastName</td>
+                <td>@item.Specialty</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Толығырақ</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Өзгерту</a>
+                </td>
+            </tr>
+        }
+    </table>
+
+    @if (currentPage > 1)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(currentPage - 1)"
+           asp-route-searchString="@ViewBag.SearchString">Алдыңғы</a>
+    }
+    <span> @currentPage / @totalPages </span>
+    @if (currentPage < totalPages)
+    {
+        <a asp-action="Index" asp-route-pageNumber="@(currentPage + 1)"
+           asp-route-searchString="@ViewBag.SearchString">Келесі</a>
+    }
+}

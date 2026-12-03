@@ -1,0 +1,14 @@
+﻿@model StudentApp.Models.Student
+
+<h2>@Model.FirstName @Model.LastName</h2>
+<p>Мамандығы: @Model.Specialty</p>
+
+@if (!string.IsNullOrEmpty(Model.ProfileImagePath))
+{
+    <img src="@Model.ProfileImagePath" width="150" />
+}
+else
+{
+    <p>Сурет жоқ</p>
+}
+<p><a asp-action="Index">Тізімге қайту</a></p>
