@@ -24,6 +24,30 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+
+    foreach (var role in new[] { "Admin", "Student" })
+    {
+        if (!await roleManager.RoleExistsAsync(role))
+            await roleManager.CreateAsync(new IdentityRole(role));
+    }
+
+    var adminPassword = builder.Configuration["SeedAdmin:Password"];
+    if (!string.IsNullOrEmpty(adminPassword)
+        && await userManager.FindByEmailAsync("admin@studentapp.kz") == null)
+    {
+        var admin = new IdentityUser
+        {
+            UserName = "admin@studentapp.kz",
+            Email = "admin@studentapp.kz",
+            EmailConfirmed = true
+        };
+        var result = await userManager.CreateAsync(admin, adminPassword);
+        if (result.Succeeded)
+            await userManager.AddToRoleAsync(admin, "Admin");
+    }
 }
 
 if (!app.Environment.IsDevelopment())
