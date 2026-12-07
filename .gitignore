@@ -366,3 +366,5 @@ bin/
 appsettings.Production.json
 *.db
 wwwroot/uploads/
+*.db-shm
+*.db-wal
