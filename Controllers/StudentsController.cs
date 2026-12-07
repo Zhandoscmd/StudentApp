@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudentApp.Data;
 using StudentApp.Models;
 
 namespace StudentApp.Controllers;
 
+[Authorize]
 public class StudentsController : Controller
 {
     private readonly AppDbContext _context;
@@ -55,6 +57,7 @@ public class StudentsController : Controller
         return View(student);
     }
 
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null) return NotFound();
@@ -65,6 +68,7 @@ public class StudentsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int id, Student student, IFormFile? avatar)
     {
         if (id != student.Id) return NotFound();
