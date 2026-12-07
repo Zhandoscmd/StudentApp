@@ -44,9 +44,13 @@ else
                 <td>@item.LastName</td>
                 <td>@item.Specialty</td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@item.Id">Толығырақ</a> |
-                    <a asp-action="Edit" asp-route-id="@item.Id">Өзгерту</a>
-                </td>
+    <a asp-action="Details" asp-route-id="@item.Id">Толығырақ</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <span> | </span>
+        <a asp-action="Edit" asp-route-id="@item.Id">Өзгерту</a>
+    }
+</td>
             </tr>
         }
     </table>

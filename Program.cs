@@ -47,7 +47,11 @@ using (var scope = app.Services.CreateScope())
         var result = await userManager.CreateAsync(admin, adminPassword);
         if (result.Succeeded)
             await userManager.AddToRoleAsync(admin, "Admin");
-    }
+   
+   }
+    var student1 = await userManager.FindByEmailAsync("student1@test.kz");
+    if (student1 != null && !await userManager.IsInRoleAsync(student1, "Student"))
+        await userManager.AddToRoleAsync(student1, "Student");
 }
 
 if (!app.Environment.IsDevelopment())
