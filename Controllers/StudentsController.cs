@@ -56,7 +56,54 @@ public class StudentsController : Controller
         if (student == null) return NotFound();
         return View(student);
     }
+    [Authorize(Roles = "Admin")]
+    public IActionResult Create()
+    {
+        return View();
+    }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Create(
+        [Bind("FirstName,LastName,Specialty")] Student student, IFormFile? avatar)
+    {
+        if (avatar != null && avatar.Length > 0)
+        {
+            var ext = Path.GetExtension(avatar.FileName).ToLowerInvariant();
+            var allowed = new[] { ".jpg", ".jpeg", ".png" };
+
+            if (avatar.Length > 2 * 1024 * 1024)
+            {
+                ModelState.AddModelError("", "Файл 2 МБ-тан үлкен болмауы керек.");
+            }
+            else if (!allowed.Contains(ext))
+            {
+                ModelState.AddModelError("", "Тек .jpg, .jpeg және .png файлдарына рұқсат.");
+            }
+            else
+            {
+                var uploadDir = Path.Combine(_env.WebRootPath, "uploads");
+                Directory.CreateDirectory(uploadDir);
+
+                var fileName = Guid.NewGuid() + ext;
+                var fullPath = Path.Combine(uploadDir, fileName);
+
+                using (var stream = new FileStream(fullPath, FileMode.Create))
+                {
+                    await avatar.CopyToAsync(stream);
+                }
+                student.ProfileImagePath = "/uploads/" + fileName;
+            }
+        }
+
+        if (!ModelState.IsValid) return View(student);
+
+        _context.Add(student);
+        await _context.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+
+    }
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {

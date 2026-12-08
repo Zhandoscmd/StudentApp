@@ -6,6 +6,10 @@
 }
 
 <h2>Студенттер тізімі</h2>
+@if (User.IsInRole("Admin"))
+{
+    <p><a asp-action="Create">Студент қосу</a></p>
+}
 
 <form method="get" class="mb-3">
     <input type="text" name="searchString" value="@ViewBag.SearchString"

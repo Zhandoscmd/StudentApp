@@ -1,0 +1,33 @@
+﻿@model StudentApp.Models.Student
+@{
+    ViewData["Title"] = "Студент қосу";
+}
+
+<h2>Студент қосу</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label">Аты</label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label">Тегі</label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Specialty" class="form-label">Мамандығы</label>
+        <input asp-for="Specialty" class="form-control" />
+        <span asp-validation-for="Specialty" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Сурет (jpg/png, 2 МБ-қа дейін)</label>
+        <input type="file" name="avatar" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сақтау</button>
+    <a asp-action="Index" class="btn btn-link">Артқа</a>
+</form>
